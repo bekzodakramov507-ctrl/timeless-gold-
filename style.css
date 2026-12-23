@@ -1,0 +1,41 @@
+/* TIMELESS GOLD – maxsus uslublar (Tailwind ustiga) */
+.gold-text{background:linear-gradient(135deg,#f7e08a,#d4a437 50%,#a87c1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fade{animation:fade .9s ease both}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card img{transition:transform .35s}.card:hover img{transform:scale(1.015)}
+.drawer{transition:transform .35s}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.card>div:last-child{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:190px;
+}
+.card>div:last-child h3{
+  min-height:48px;
+}
+.card>div:last-child>button{
+  margin-top:auto;
+}
+.card>div:first-child{
+  background:#0a0a0a;
+}
+.card img{
+  object-position:center;
+  background:#0a0a0a;
+}
+#cats button{
+  min-height:150px;
+  background:#0a0a0a;
+}
+#cats button img{
+  object-position:center;
+}
+#grid{
+  align-items:stretch;
+}
