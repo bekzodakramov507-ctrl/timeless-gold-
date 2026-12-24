@@ -54,6 +54,38 @@ let cart=load('tg_cart',{}), favs=load('tg_favs',[]), filter='All', query='';
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),1800)}
 
+function applySeasonalDecor(){
+  const month=new Date().getMonth();
+  const season=month>=2&&month<=4?'spring':month>=5&&month<=7?'summer':month>=8&&month<=10?'autumn':'winter';
+  const decorations={
+    spring:{label:'BAHOR',symbol:'✿',accent:'#a8b879',glow:'rgba(168,184,121,.16)',particles:['✿','❀','❁']},
+    summer:{label:'YOZ',symbol:'☼',accent:'#e4b64d',glow:'rgba(228,182,77,.18)',particles:[]},
+    autumn:{label:'KUZ',symbol:'🍂',accent:'#c98245',glow:'rgba(201,130,69,.17)',particles:['🍂','🍁','🍂']},
+    winter:{label:'',symbol:'',accent:'#d4a437',glow:'rgba(212,164,55,.12)',particles:[]}
+  };
+  const decor=decorations[season];
+  document.body.dataset.season=season;
+  document.body.style.setProperty('--season-accent',decor.accent);
+  document.body.style.setProperty('--season-glow',decor.glow);
+  $('#seasonDecor').textContent=`${decor.symbol}  ${decor.label}`;
+  const particleLayer=$('#seasonalParticles');
+  particleLayer.replaceChildren();
+  decor.particles.forEach((symbol,index)=>{
+    const count=season==='spring'?14:season==='autumn'?18:24;
+    for(let i=index;i<count;i+=decor.particles.length){
+      const particle=document.createElement('span');
+      particle.className='season-particle';
+      particle.textContent=symbol;
+      particle.style.setProperty('--particle-left',`${(i*37+index*19)%100}%`);
+      particle.style.setProperty('--particle-delay',`${-((i*13+index*7)%24)}s`);
+      particle.style.setProperty('--particle-duration',`${14+(i*7)%14}s`);
+      particle.style.setProperty('--particle-drift',`${((i*29)%150)-75}px`);
+      particle.style.setProperty('--particle-size',`${.75+((i*17)%8)/10}rem`);
+      particleLayer.append(particle);
+    }
+  });
+}
+
 // ===== Katalog =====
 function card(p){
   const fav=favs.includes(p.id);
@@ -184,4 +216,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 ['#search','#searchM'].forEach(s=>$(s).addEventListener('input',e=>{query=e.target.value;renderGrid();if(query)document.getElementById('shop').scrollIntoView({behavior:'smooth'})}));
 $('#newsForm').addEventListener('submit',e=>{e.preventDefault();const list=load('tg_news',[]);list.push($('#newsEmail').value.trim());save('tg_news',list);$('#newsMsg').textContent='Thank you for subscribing!';$('#newsMsg').className='mt-3 text-sm h-5 text-gold-400';e.target.reset()});
 
-badges();renderGrid();
+badges();renderGrid();applySeasonalDecor();
