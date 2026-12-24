@@ -39,3 +39,157 @@
 #grid{
   align-items:stretch;
 }
+
+@media (max-width: 640px){
+  body{
+    overflow-x:hidden;
+  }
+  header>div:first-child{
+    height:60px;
+    gap:.25rem;
+    padding-left:.75rem;
+    padding-right:.75rem;
+  }
+  header>div:first-child>a{
+    flex-shrink:0;
+    font-size:1.05rem;
+    letter-spacing:.12em;
+  }
+  header>div:first-child>div{
+    gap:0;
+  }
+  header>div:first-child button{
+    min-width:38px;
+    min-height:40px;
+    padding:.4rem;
+  }
+  #menuBtn{
+    font-size:1.25rem;
+  }
+  #mobileNav{
+    max-height:calc(100dvh - 60px);
+    overflow-y:auto;
+  }
+  #mobileNav a{
+    min-height:44px;
+    display:flex;
+    align-items:center;
+  }
+  #home>div.relative{
+    padding-top:3rem;
+    padding-bottom:3rem;
+    gap:2rem;
+  }
+  #home h1{
+    font-size:clamp(2.5rem,11vw,4rem);
+    line-height:1.04;
+  }
+  #home p.text-lg{
+    font-size:1rem;
+  }
+  #collections,#shop{
+    padding-top:2.5rem;
+    padding-bottom:2.5rem;
+  }
+  #collections h2,#shop h2{
+    font-size:2rem;
+  }
+  #cats{
+    gap:.75rem;
+  }
+  #cats button{
+    min-height:130px;
+  }
+  #cats button span{
+    padding:.6rem;
+    font-size:1rem;
+  }
+  #filters{
+    width:100%;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding-bottom:.35rem;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+  }
+  #filters::-webkit-scrollbar{
+    display:none;
+  }
+  #filters button{
+    flex:0 0 auto;
+    min-height:40px;
+  }
+  #grid,#newGrid{
+    gap:.75rem;
+  }
+  .card{
+    border-radius:1rem;
+  }
+  .card>div:last-child{
+    min-height:180px;
+    padding:.75rem;
+  }
+  .card>div:last-child h3{
+    min-height:2.6rem;
+    font-size:1.05rem;
+  }
+  .card>div:last-child>p{
+    font-size:.72rem;
+  }
+  .card>div:last-child>p.text-gold-400{
+    font-size:.85rem;
+    line-height:1.3;
+  }
+  .card>div:last-child>button{
+    min-height:42px;
+    padding-left:.35rem;
+    padding-right:.35rem;
+    font-size:.75rem;
+  }
+  #newsForm{
+    flex-direction:column;
+  }
+  #newsForm input,#newsForm button{
+    min-height:46px;
+  }
+  #modalBox{
+    max-height:calc(100dvh - 1rem);
+    overflow-y:auto;
+  }
+  #modalBox h2{
+    font-size:2rem;
+  }
+  #contact .grid{
+    text-align:center;
+  }
+}
+
+@media (max-width: 380px){
+  header>div:first-child>a{
+    font-size:.9rem;
+    letter-spacing:.08em;
+  }
+  header>div:first-child button{
+    min-width:34px;
+    padding:.3rem;
+  }
+  #grid,#newGrid{
+    gap:.5rem;
+  }
+  .card>div:last-child{
+    padding:.6rem;
+  }
+  .card>div:last-child h3{
+    font-size:.95rem;
+  }
+  .card>div:last-child>button{
+    font-size:.68rem;
+  }
+}
+
+@media (hover:none){
+  .card:hover img{
+    transform:none;
+  }
+}
