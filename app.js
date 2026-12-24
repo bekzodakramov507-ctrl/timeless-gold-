@@ -1,44 +1,50 @@
 // ===== Mahsulotlar (keyin Supabase jadvaliga ko'chiriladi) =====
 // Rasmlar: assets/products/p{id}-1.jpg va p{id}-2.jpg (zaxira manzillar js/tg-images.js ichida).
-const CATS=['Rings','Necklaces','Bracelets','Bangles','Küpe','Chains'];
-const CAT_IMG={Rings:1,Necklaces:2,Bracelets:3,Bangles:15,'Küpe':4,Chains:34};
+const CATS=['Rings','Necklaces','Bracelets','Bangles','Chains'];
+const CAT_IMG={Rings:1,Necklaces:2,Bracelets:3,Bangles:15,Chains:20};
 const PRODUCTS_RAW = [
   {id:1,name:'Aurora Diamond Ring',cat:'Rings',price:12900000,purity:'750',weight:4.2,stock:5,desc:'Solitaire diamond set in 18K yellow gold with a polished ring band.'},
   {id:2,name:'Eternal Gem Necklace',cat:'Necklaces',price:9800000,purity:'585',weight:6.8,stock:7,desc:'Fine gold chain with a brilliant-cut stone pendant.'},
   {id:3,name:'Royal Cuff Bracelet',cat:'Bracelets',price:15400000,purity:'750',weight:14.5,stock:3,desc:'Substantial hand-polished gold bracelet with a mirror finish.'},
-  {id:4,name:'Teardrop Küpe',cat:'Küpe',price:6200000,purity:'585',weight:3.6,stock:10,desc:'Elegant drop Küpe with a central sparkling stone.'},
-  {id:5,name:'Rose Gold Solitaire Ring',cat:'Rings',price:10700000,purity:'585',weight:3.8,stock:6,desc:'Warm rose gold ring with a hand-set diamond.'},
-  {id:6,name:'Sovereign Coin Gold Chain',cat:'Chains',price:13300000,purity:'750',weight:18.2,stock:4,desc:'Bold gold chain with an engraved coin pendant.'},
-  {id:7,name:'White Gold Hoop Küpe',cat:'Küpe',price:4900000,purity:'585',weight:4.4,stock:12,desc:'Classic white gold hoop earrings, lightweight and timeless.'},
+  {id:5,name:'925 Silver Brilliant Ring',cat:'Rings',price:3200000,purity:'925',weight:3.8,stock:6,desc:'Sterling silver ring set with sparkling brilliant-cut stones.'},
+  {id:6,name:'Sovereign Gold Link Chain',cat:'Chains',price:13300000,purity:'750',weight:18.2,stock:4,desc:'Bold gold link chain with a rich polished finish.'},
   {id:8,name:'Union Wedding Rings',cat:'Rings',price:11200000,purity:'585',weight:8.0,stock:8,desc:'Matching pair of polished gold rings for a wedding.'},
   {id:9,name:'Brilliance Tennis Bracelet',cat:'Bracelets',price:18600000,purity:'750',weight:9.3,stock:2,desc:'White gold bracelet lined with sparkling stones.'},
-  {id:10,name:'Heritage Gold Chain',cat:'Chains',price:8400000,purity:'585',weight:15.0,stock:9,desc:'Classic gold link chain with a rich yellow gold shine.'},
+  {id:10,name:'Heritage Silver Band Ring',cat:'Rings',price:8400000,purity:'585',weight:15.0,stock:9,desc:'Classic silver-tone band ring with a polished, sculpted finish.'},
   {id:11,name:'Amour Heart Pendant',cat:'Necklaces',price:5300000,purity:'585',weight:3.1,stock:11,desc:'Delicate rose gold heart on a fine chain.'},
   {id:12,name:'Signature Gold Wedding Ring',cat:'Rings',price:7600000,purity:'750',weight:6.0,stock:10,desc:'Wide polished gold ring, a modern wedding classic.'},
   {id:13,name:'Celeste Diamond Ring',cat:'Rings',price:14800000,purity:'750',weight:4.8,stock:4,desc:'Fine diamond ring with a delicate pavé-set gold band.'},
   {id:14,name:'Golden Drop Necklace',cat:'Necklaces',price:8750000,purity:'585',weight:5.9,stock:8,desc:'Minimal yellow gold necklace with a polished drop pendant.'},
   {id:15,name:'Imperial Gold Baldog',cat:'Bangles',price:16900000,purity:'750',weight:12.8,stock:5,desc:'Statement gold baldog with a refined engraved surface.'},
-  {id:16,name:'Pearl Light Küpe',cat:'Küpe',price:7350000,purity:'585',weight:3.9,stock:9,desc:'Elegant gold Küpe finished with luminous pearl details.'},
-  {id:17,name:'Milan Gold Chain Bracelet',cat:'Bracelets',price:11900000,purity:'585',weight:16.4,stock:6,desc:'Bold structured gold chain bracelet crafted for a modern look.'},
+  {id:17,name:'Milan Gold Bracelet',cat:'Bracelets',price:11900000,purity:'585',weight:16.4,stock:6,desc:'Bold structured gold bracelet crafted for a modern look.'},
   {id:18,name:'Eternity Diamond Wedding Ring',cat:'Rings',price:13800000,purity:'750',weight:7.2,stock:7,desc:'Diamond eternity ring designed to symbolize lasting commitment.'},
   {id:19,name:'Solstice Gold Ring',cat:'Rings',price:9200000,purity:'585',weight:5.1,stock:10,desc:'Sun-inspired gold ring with warm polished details.'},
   {id:20,name:'Classic Rope Gold Chain',cat:'Chains',price:10500000,purity:'750',weight:17.6,stock:5,desc:'Heavy rope-style gold chain with a rich mirror finish.'},
   {id:21,name:'Moonlight Pendant',cat:'Necklaces',price:6800000,purity:'585',weight:4.2,stock:12,desc:'Fine crescent pendant on a delicate gold chain.'},
   {id:22,name:'Diamond Link Bracelet',cat:'Bracelets',price:19200000,purity:'750',weight:10.5,stock:3,desc:'Luxurious diamond link bracelet in polished white gold.'},
-  {id:23,name:'Crystal Halo Küpe',cat:'Küpe',price:8100000,purity:'750',weight:4.1,stock:8,desc:'Sparkling crystal Küpe framed in elegant gold halos.'},
   {id:24,name:'Promise Gold Wedding Rings',cat:'Rings',price:12400000,purity:'585',weight:8.8,stock:9,desc:'Pair of comfortable polished gold rings for everyday wear.'},
-  {id:25,name:'Royal Gold Küpe',cat:'Küpe',price:17100000,purity:'750',weight:6.7,stock:4,desc:'Wide royal-style gold hoop earrings with a deep polished finish.'},
-  {id:26,name:'Classic Gold Küpe',cat:'Küpe',price:8450000,purity:'585',weight:4.6,stock:11,desc:'Classic everyday gold hoop earrings with a smooth rounded shape.'},
-  {id:27,name:'Diamond Gold Küpe',cat:'Küpe',price:22400000,purity:'750',weight:5.8,stock:2,desc:'Elegant diamond gold earrings with a bright pavé setting.'},
   {id:28,name:'Slim Gold Bracelet',cat:'Bracelets',price:7950000,purity:'585',weight:7.5,stock:9,desc:'Light and flexible gold bracelet for everyday elegance.'},
   {id:29,name:'Diamond Braziletka',cat:'Bracelets',price:17600000,purity:'750',weight:9.1,stock:4,desc:'Fine gold braziletka embellished with sparkling stones.'},
   {id:30,name:'Classic Gold Baldog',cat:'Bangles',price:15100000,purity:'750',weight:13.8,stock:5,desc:'Traditional polished gold baldog with timeless proportions.'},
   {id:31,name:'Engraved Gold Baldog Pair',cat:'Bangles',price:23800000,purity:'750',weight:21.4,stock:3,desc:'Pair of hand-engraved gold baldogs with detailed patterns.'},
-  {id:32,name:'Pearl Küpe',cat:'Küpe',price:6900000,purity:'585',weight:3.7,stock:10,desc:'Gold Küpe with refined pearl accents for formal wear.'},
-  {id:33,name:'Diamond Drop Küpe',cat:'Küpe',price:13500000,purity:'750',weight:5.2,stock:6,desc:'Long diamond drop Küpe with a delicate gold setting.'},
   {id:34,name:'Italian Gold Tros Chain',cat:'Chains',price:14200000,purity:'750',weight:19.7,stock:5,desc:'Dense Italian-style gold chain with a premium polished finish.'},
   {id:35,name:'Fine Daily Gold Tros',cat:'Chains',price:7200000,purity:'585',weight:8.9,stock:12,desc:'Comfortable fine gold chain for pendant and everyday use.'},
   {id:36,name:'Royal Rope Gold Tros',cat:'Chains',price:18900000,purity:'750',weight:24.2,stock:3,desc:'Substantial twisted gold chain with a luxurious weight.'},
+  {id:37,name:'Brilliant Diamond Ring',cat:'Rings',price:24500000,purity:'750',weight:5.2,stock:4,desc:'Bright diamond solitaire with a polished gold band and brilliant-cut detail.'},
+  {id:38,name:'Celestial Gold Baldog',cat:'Bangles',price:17800000,purity:'750',weight:13.4,stock:5,desc:'Wide celestial gold baldog with sculpted, richly polished surfaces.'},
+  {id:39,name:'Royal Gold Bilakuzuk',cat:'Bracelets',price:19600000,purity:'750',weight:11.8,stock:3,desc:'Luxury gold bilakuzuk with a radiant star-inspired pattern and diamond accents.'},
+  {id:40,name:'Modern Klon Gold Tros',cat:'Chains',price:15200000,purity:'750',weight:20.3,stock:6,desc:'Modern klon-style gold tros chain with a bold, structured look.'},
+  {id:41,name:'Classic Gold Tros Chain',cat:'Chains',price:12600000,purity:'585',weight:16.9,stock:8,desc:'Classic gold tros chain with interlocking links and a warm finish.'},
+  {id:49,name:'Antique Gold Bilakuzuk',cat:'Bracelets',price:12800000,purity:'750',weight:12.2,stock:4,desc:'Antique-inspired gold bilakuzuk with fine ornamental detailing.'},
+  {id:50,name:'Las Vegas Gold Bilakuzuk',cat:'Bracelets',price:8300000,purity:'585',weight:9.1,stock:7,desc:'Decorative gold bilakuzuk with a distinctive polished silhouette.'},
+  {id:51,name:'Silver Gold Bilakuzuk',cat:'Bracelets',price:7600000,purity:'585',weight:8.8,stock:8,desc:'Silver and gold-toned bilakuzuk with elegant contrast.'},
+  {id:52,name:'Electrotype Gold Bilakuzuk',cat:'Bracelets',price:10400000,purity:'750',weight:10.5,stock:5,desc:'Fine gold electrotype-style bilakuzuk with museum-inspired ornament.'},
+  {id:53,name:'Napoleon Diamond Marjon',cat:'Necklaces',price:19800000,purity:'750',weight:14.7,stock:2,desc:'Majestic diamond marjon inspired by royal necklace craftsmanship.'},
+  {id:54,name:'Blue Diamond Marjon',cat:'Necklaces',price:14200000,purity:'750',weight:9.6,stock:3,desc:'Blue diamond marjon with a refined brilliant-cut centerpiece.'},
+  {id:55,name:'Silver Lace Baldog',cat:'Bangles',price:6800000,purity:'925',weight:11.2,stock:6,desc:'Sterling silver baldog with intricate lace-like patterns.'},
+  {id:56,name:'Silver Filigree Baldog',cat:'Bangles',price:7200000,purity:'925',weight:12.4,stock:5,desc:'Hand-filigree silver baldog with detailed openwork.'},
+  {id:57,name:'Silver Flora Baldog',cat:'Bangles',price:7900000,purity:'925',weight:13.1,stock:4,desc:'Floral silver baldog with polished and textured surfaces.'},
+  {id:58,name:'Silver Mosaic Baldog',cat:'Bangles',price:8500000,purity:'925',weight:14.3,stock:4,desc:'Mosaic-pattern silver baldog with a refined mirror finish.'},
 ].map(p=>({...p,images:[`assets/products/p${p.id}-1.jpg`,`assets/products/p${p.id}-2.jpg`]}));
 
 const PRODUCTS = PRODUCTS_RAW;
@@ -91,7 +97,7 @@ function card(p){
   const fav=favs.includes(p.id);
   return `<article class="card group bg-neutral-900/60 border border-neutral-800 hover:border-gold-500/50 rounded-2xl overflow-hidden transition">
     <div class="relative aspect-square overflow-hidden cursor-pointer" data-open="${p.id}">
-      ${img(p.images[0],'w-full h-full object-cover')}
+      ${img(p.images[0],'w-full h-full object-cover',p.name)}
       <span class="absolute top-3 left-3 text-[10px] tracking-widest bg-black/70 text-gold-400 px-2 py-1 rounded-full">${esc(p.cat.toUpperCase())}</span>
       <button data-fav="${p.id}" aria-label="Favorite" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 grid place-items-center ${fav?'text-gold-400':'text-white'}">${fav?'♥':'♡'}</button>
     </div>
@@ -104,7 +110,7 @@ function card(p){
     </div></article>`;
 }
 function renderCats(){
-  $('#cats').innerHTML=CATS.map(c=>`<button data-cat="${esc(c)}" class="group relative aspect-square rounded-2xl overflow-hidden border border-neutral-800 hover:border-gold-500">${img(`assets/products/p${CAT_IMG[c]}-1.jpg`,'w-full h-full object-cover opacity-70 group-hover:opacity-100 transition')}<span class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black to-transparent font-serif text-lg">${esc(c)}</span></button>`).join('');
+  $('#cats').innerHTML=CATS.map(c=>`<button data-cat="${esc(c)}" class="group relative aspect-square rounded-2xl overflow-hidden border border-neutral-800 hover:border-gold-500">${img(`assets/products/p${CAT_IMG[c]}-1.jpg`,'w-full h-full object-cover opacity-70 group-hover:opacity-100 transition',`${c} jewelry`)}<span class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black to-transparent font-serif text-lg">${esc(c)}</span></button>`).join('');
   $('#filters').innerHTML=['All',...CATS].map(c=>`<button data-cat="${esc(c)}" class="px-4 py-1.5 rounded-full border ${c===filter?'bg-gold-500 text-black border-gold-500':'border-neutral-700 hover:border-gold-500'}">${esc(c)}</button>`).join('');
 }
 function renderGrid(){
@@ -138,7 +144,7 @@ function closeAll(){drawerMode=null;$('#drawer').classList.add('translate-x-full
 function openCart(){
   drawerMode='cart';$('#drawerTitle').textContent='Your Cart';
   const items=cartItems();
-  $('#drawerBody').innerHTML=items.length?items.map(({p,q})=>`<div class="flex gap-3">${img(p.images[0],'w-20 h-20 rounded-xl object-cover')}<div class="flex-1 min-w-0"><p class="font-serif text-lg leading-tight">${esc(p.name)}</p><p class="text-gold-400 text-sm">${money(p.price)}</p>
+  $('#drawerBody').innerHTML=items.length?items.map(({p,q})=>`<div class="flex gap-3">${img(p.images[0],'w-20 h-20 rounded-xl object-cover',p.name)}<div class="flex-1 min-w-0"><p class="font-serif text-lg leading-tight">${esc(p.name)}</p><p class="text-gold-400 text-sm">${money(p.price)}</p>
     <div class="flex items-center gap-2 mt-2 text-sm"><button data-dec="${p.id}" class="w-7 h-7 rounded-full border border-neutral-700">−</button><span>${q}</span><button data-inc="${p.id}" class="w-7 h-7 rounded-full border border-neutral-700">+</button><button data-del="${p.id}" class="ml-auto text-neutral-500 hover:text-red-400 text-xs">Remove</button></div></div></div>`).join(''):'<p class="text-neutral-500 text-center py-16">Your cart is empty.</p>';
   $('#drawerFoot').innerHTML=items.length?`<div class="flex justify-between text-sm text-neutral-400"><span>Subtotal</span><span>${money(cartTotal())}</span></div><div class="flex justify-between text-lg mt-1"><span>Total</span><span class="text-gold-400 font-semibold">${money(cartTotal())}</span></div><button id="checkoutBtn" class="mt-4 w-full bg-gold-500 text-black font-semibold rounded-full py-3">Checkout</button>`:'';
   openDrawer();
@@ -146,7 +152,7 @@ function openCart(){
 function openFavs(){
   drawerMode='fav';$('#drawerTitle').textContent='Favorites';
   const list=PRODUCTS.filter(p=>favs.includes(p.id));
-  $('#drawerBody').innerHTML=list.length?list.map(p=>`<div class="flex gap-3 items-center">${img(p.images[0],'w-20 h-20 rounded-xl object-cover')}<div class="flex-1"><p class="font-serif text-lg leading-tight">${esc(p.name)}</p><p class="text-gold-400 text-sm">${money(p.price)}</p></div><button data-add="${p.id}" class="text-xs bg-gold-500 text-black rounded-full px-3 py-1.5">Add</button><button data-fav="${p.id}" class="text-gold-400">♥</button></div>`).join(''):'<p class="text-neutral-500 text-center py-16">No favorites yet.</p>';
+  $('#drawerBody').innerHTML=list.length?list.map(p=>`<div class="flex gap-3 items-center">${img(p.images[0],'w-20 h-20 rounded-xl object-cover',p.name)}<div class="flex-1"><p class="font-serif text-lg leading-tight">${esc(p.name)}</p><p class="text-gold-400 text-sm">${money(p.price)}</p></div><button data-add="${p.id}" class="text-xs bg-gold-500 text-black rounded-full px-3 py-1.5">Add</button><button data-fav="${p.id}" class="text-gold-400">♥</button></div>`).join(''):'<p class="text-neutral-500 text-center py-16">No favorites yet.</p>';
   $('#drawerFoot').innerHTML='';openDrawer();
 }
 
@@ -157,15 +163,15 @@ function openProduct(id){
   const p=PRODUCTS.find(x=>x.id==id);let qty=1;
   const similar=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PRODUCTS.filter(x=>x.cat!==p.cat)).slice(0,3);
   showModal(`<div class="grid md:grid-cols-2 gap-6 p-5 md:p-8">
-    <div><div class="aspect-square rounded-2xl overflow-hidden border border-neutral-800">${img(p.images[0],'w-full h-full object-cover').replace('<img','<img id="mainImg"')}</div>
-      <div class="flex gap-2 mt-3">${p.images.map((s,i)=>`<button data-gal="${s}" class="w-20 h-20 rounded-xl overflow-hidden border border-neutral-700 hover:border-gold-500">${img(s,'w-full h-full object-cover')}</button>`).join('')}</div></div>
+    <div><div class="aspect-square rounded-2xl overflow-hidden border border-neutral-800">${img(p.images[0],'w-full h-full object-cover',p.name).replace('<img','<img id="mainImg"')}</div>
+      <div class="flex gap-2 mt-3">${p.images.map((s,i)=>`<button data-gal="${s}" class="w-20 h-20 rounded-xl overflow-hidden border border-neutral-700 hover:border-gold-500">${img(s,'w-full h-full object-cover',`${p.name} view ${i+1}`)}</button>`).join('')}</div></div>
     <div><p class="text-gold-400 text-xs tracking-widest">${esc(p.cat.toUpperCase())}</p><h2 class="font-serif text-4xl mt-1">${esc(p.name)}</h2>
       <p class="text-gold-400 text-2xl font-semibold mt-3">${money(p.price)}</p><p class="text-neutral-400 mt-4">${esc(p.desc)}</p>
       <dl class="grid grid-cols-3 gap-3 mt-5 text-sm"><div class="bg-neutral-900 rounded-xl p-3"><dt class="text-neutral-500 text-xs">Purity</dt><dd>${p.purity}</dd></div><div class="bg-neutral-900 rounded-xl p-3"><dt class="text-neutral-500 text-xs">Weight</dt><dd>${p.weight} g</dd></div><div class="bg-neutral-900 rounded-xl p-3"><dt class="text-neutral-500 text-xs">In stock</dt><dd>${p.stock}</dd></div></dl>
       <div class="flex items-center gap-3 mt-6"><button id="qMinus" class="w-9 h-9 rounded-full border border-neutral-700">−</button><span id="qVal" class="w-6 text-center">1</span><button id="qPlus" class="w-9 h-9 rounded-full border border-neutral-700">+</button></div>
       <div class="flex gap-3 mt-5"><button id="mAdd" class="flex-1 border border-gold-500 text-gold-400 rounded-full py-3 hover:bg-gold-500 hover:text-black transition">Add to cart</button><button id="mBuy" class="flex-1 bg-gold-500 text-black font-semibold rounded-full py-3">Buy now</button></div>
       <button data-fav="${p.id}" class="mt-3 text-sm text-neutral-400 hover:text-gold-400">${favs.includes(p.id)?'♥ In favorites':'♡ Add to favorites'}</button></div></div>
-    <div class="px-5 md:px-8 pb-8"><h3 class="font-serif text-2xl mb-3">Similar products</h3><div class="grid grid-cols-3 gap-3">${similar.map(s=>`<button data-open="${s.id}" class="text-left">${img(s.images[0],'rounded-xl aspect-square object-cover w-full')}<p class="text-sm mt-1">${esc(s.name)}</p></button>`).join('')}</div></div>`);
+    <div class="px-5 md:px-8 pb-8"><h3 class="font-serif text-2xl mb-3">Similar products</h3><div class="grid grid-cols-3 gap-3">${similar.map(s=>`<button data-open="${s.id}" class="text-left">${img(s.images[0],'rounded-xl aspect-square object-cover w-full',s.name)}<p class="text-sm mt-1">${esc(s.name)}</p></button>`).join('')}</div></div>`);
   $('#qMinus').onclick=()=>{qty=Math.max(1,qty-1);$('#qVal').textContent=qty};
   $('#qPlus').onclick=()=>{qty=Math.min(p.stock,qty+1);$('#qVal').textContent=qty};
   $('#mAdd').onclick=()=>addToCart(p.id,qty);
