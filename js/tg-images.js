@@ -283,5 +283,5 @@ function tgErr(el) {
   }
 
   el.dataset.step = 2;
-  el.src = "img/hero-ring.jpg";
+  el.style.display = "none";
 }
